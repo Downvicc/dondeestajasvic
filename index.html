@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Dónde está Jasvic?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .texto-crayon {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #fff;
+            text-shadow: none;
+            animation: temblar 0.3s infinite;
+            transform-origin: center;
+            letter-spacing: 3px;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        .texto-crayon:hover {
+            color: #ff0000;
+        }
+
+        .texto-crayon.explotar {
+            animation: explosion 0.5s ease-out forwards;
+        }
+
+        @keyframes explosion {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.5);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(3);
+                opacity: 0;
+            }
+        }
+
+        @keyframes temblar {
+            0% { transform: translate(0px, 0px) rotate(0deg); }
+            10% { transform: translate(-2px, 1px) rotate(-0.5deg); }
+            20% { transform: translate(1px, -1px) rotate(0.5deg); }
+            30% { transform: translate(-1px, 2px) rotate(-0.3deg); }
+            40% { transform: translate(2px, -2px) rotate(0.4deg); }
+            50% { transform: translate(-2px, -1px) rotate(-0.2deg); }
+            60% { transform: translate(1px, 2px) rotate(0.3deg); }
+            70% { transform: translate(-1px, -2px) rotate(-0.4deg); }
+            80% { transform: translate(2px, 1px) rotate(0.2deg); }
+            90% { transform: translate(-2px, -1px) rotate(-0.3deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
+
+        @media (max-width: 768px) {
+            .texto-crayon {
+                font-size: 2.5rem;
+            }
+        }
+
+        .discord-link {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2rem;
+            color: #5865F2;
+            text-decoration: none;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease-in;
+        }
+
+        .discord-link.mostrar {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .discord-link:hover {
+            color: #7289da;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <audio src="heartbeat.ogg" autoplay loop></audio>
+    <h1 class="texto-crayon" onclick="explotar(this)">¿Dónde está Jasvic?</h1>
+    <a href="https://discord.gg/NCGQu4PKWD" class="discord-link" id="discordLink" target="_blank">discord.gg/NCGQu4PKWD</a>
+    
+    <script>
+        function explotar(elemento) {
+            elemento.style.animation = 'explosion 0.5s ease-out forwards';
+            setTimeout(() => {
+                document.getElementById('discordLink').classList.add('mostrar');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
